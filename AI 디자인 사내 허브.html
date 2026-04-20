@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>하루 AI — 사내 AI·디자인 정보 허브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net"/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"/>
+<link rel="stylesheet" href="tokens.css"/>
+<link rel="stylesheet" href="components.css"/>
+<style>
+  body { font-family: 'Pretendard Variable', 'Pretendard', -apple-system, sans-serif; }
+  .tweaks-panel {
+    position: fixed; right: 20px; bottom: 20px; z-index: 100;
+    width: 280px;
+    background: var(--bg-slot);
+    border: 1px solid var(--line-divider-8);
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: var(--shadow-popup);
+    display: none;
+  }
+  .tweaks-panel.is-open { display: block; }
+  .tweaks-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--line-divider-8); }
+  .tweaks-row:last-child { border-bottom: none; }
+  .tweaks-label { font-size: 13px; font-weight: 600; color: var(--text-secondary); }
+  .tweaks-head { font-size: 14px; font-weight: 800; letter-spacing: -0.01em; margin-bottom: 4px; display: flex; align-items: center; justify-content: space-between; }
+  .tweaks-sub { font-size: 11px; color: var(--text-quaternary); margin-bottom: 10px; }
+  .mini-seg { display: inline-flex; background: var(--bg-on-slot); border-radius: 999px; padding: 3px; gap: 2px; }
+  .mini-seg button { padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; color: var(--text-tertiary); }
+  .mini-seg button.is-on { background: var(--bg-btn-bluegrey); color: var(--text-reverse); }
+</style>
+</head>
+<body>
+
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="icons.jsx"></script>
+<script type="text/babel" src="data.jsx"></script>
+<script type="text/babel" src="detail-data.jsx"></script>
+<script type="text/babel" src="router.jsx"></script>
+<script type="text/babel" src="shell.jsx"></script>
+<script type="text/babel" src="cards.jsx"></script>
+<script type="text/babel" src="detail.jsx"></script>
+<script type="text/babel" src="layoutA.jsx"></script>
+<script type="text/babel" src="layoutB.jsx"></script>
+<script type="text/babel" src="layoutC.jsx"></script>
+
+<script type="text/babel">
+const { useState, useEffect } = React;
+
+const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+  "lang": "ko",
+  "theme": "light",
+  "layout": "A",
+  "cardStyle": "default"
+}/*EDITMODE-END*/;
+
+function App() {
+  const saved = (() => { try { return JSON.parse(localStorage.getItem('haru-ai-tweaks') || '{}'); } catch { return {}; } })();
+  const [lang, setLang]       = useState(saved.lang || TWEAK_DEFAULTS.lang);
+  const [theme, setTheme]     = useState(saved.theme || TWEAK_DEFAULTS.theme);
+  const [layout, setLayout]   = useState(saved.layout || TWEAK_DEFAULTS.layout);
+  const [cardStyle, setCard]  = useState(saved.cardStyle || TWEAK_DEFAULTS.cardStyle);
+  const [tweaksOpen, setTweaksOpen] = useState(false);
+  const [activeSection, setActive]  = useState('today');
+  const [route] = useRoute();
+  const [searchQ, setSearchQ] = useState('');
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    document.documentElement.lang = lang === 'ko' ? 'ko' : 'en';
+    localStorage.setItem('haru-ai-tweaks', JSON.stringify({ lang, theme, layout, cardStyle }));
+  }, [lang, theme, layout, cardStyle]);
+
+  // Scroll to top on route change
+  useEffect(() => { window.scrollTo(0, 0); }, [route.type, route.id]);
+
+  // Edit mode protocol
+  useEffect(() => {
+    const handler = (e) => {
+      const msg = e.data || {};
+      if (msg.type === '__activate_edit_mode') setTweaksOpen(true);
+      if (msg.type === '__deactivate_edit_mode') setTweaksOpen(false);
+    };
+    window.addEventListener('message', handler);
+    window.parent.postMessage({ type: '__edit_mode_available' }, '*');
+    return () => window.removeEventListener('message', handler);
+  }, []);
+
+  const persist = (edits) => {
+    window.parent.postMessage({ type: '__edit_mode_set_keys', edits }, '*');
+  };
+
+  const t = CONTENT[lang];
+
+  const onBack = () => {
+    if (window.history.length > 1) window.history.back();
+    else navTo('/');
+  };
+
+  const renderRoute = () => {
+    switch (route.type) {
+      case 'article': return <ArticleDetail articleId={route.id} lang={lang} t={t} onBack={onBack} cardStyle={cardStyle}/>;
+      case 'ref':     return <RefDetail refId={route.id} lang={lang} t={t} onBack={onBack}/>;
+      case 'tool':    return <ToolDetail toolId={route.id} lang={lang} t={t} onBack={onBack}/>;
+      case 'event':   return <EventDetail eventId={route.id} lang={lang} t={t} onBack={onBack}/>;
+      case 'briefs':  return <BriefList lang={lang} t={t} onBack={onBack}/>;
+      case 'refs':    return <RefsList lang={lang} t={t} onBack={onBack} cardStyle={cardStyle}/>;
+      case 'lab':     return <ToolsList lang={lang} t={t} onBack={onBack} cardStyle={cardStyle}/>;
+      case 'events':  return <EventsList lang={lang} t={t} onBack={onBack}/>;
+      case 'topic':   return <TopicPage topic={route.id} lang={lang} t={t} onBack={onBack} cardStyle={cardStyle}/>;
+      case 'search':  return <SearchPage query={decodeURIComponent(route.id || '')} lang={lang} t={t} onBack={onBack} cardStyle={cardStyle}/>;
+      default:
+        return (
+          <>
+            {layout === 'A' && <LayoutA t={t} lang={lang} cardStyle={cardStyle}/>}
+            {layout === 'B' && <LayoutB t={t} lang={lang} cardStyle={cardStyle}/>}
+            {layout === 'C' && <LayoutC t={t} lang={lang} cardStyle={cardStyle}/>}
+          </>
+        );
+    }
+  };
+
+  return (
+    <>
+      <TopNav t={t} lang={lang} theme={theme}
+        layout={layout}
+        activeSection={activeSection}
+        onNav={setActive}
+        searchValue={searchQ}
+        onSearchChange={setSearchQ}
+        onSearch={(q) => { if (q.trim()) navTo('/search/' + encodeURIComponent(q.trim())); }}
+        onToggleLang={() => { const v = lang === 'ko' ? 'en' : 'ko'; setLang(v); persist({ lang: v }); }}
+        onToggleTheme={() => { const v = theme === 'light' ? 'dark' : 'light'; setTheme(v); persist({ theme: v }); }}
+      />
+
+      {renderRoute()}
+
+      <div className={`tweaks-panel ${tweaksOpen ? 'is-open' : ''}`}>
+        <div className="tweaks-head">
+          Tweaks
+          <button onClick={() => setTweaksOpen(false)} style={{ color: 'var(--text-tertiary)' }}><Icon name="close" size={16}/></button>
+        </div>
+        <div className="tweaks-sub">디자인 시스템을 그대로 유지한 채 실시간 조절</div>
+
+        <div className="tweaks-row">
+          <div className="tweaks-label">레이아웃</div>
+          <div className="mini-seg">
+            {['A', 'B', 'C'].map(k => (
+              <button key={k} className={layout === k ? 'is-on' : ''}
+                onClick={() => { setLayout(k); persist({ layout: k }); }}>{k}</button>
+            ))}
+          </div>
+        </div>
+
+        <div className="tweaks-row">
+          <div className="tweaks-label">언어</div>
+          <div className="mini-seg">
+            <button className={lang === 'ko' ? 'is-on' : ''} onClick={() => { setLang('ko'); persist({ lang: 'ko' }); }}>KO</button>
+            <button className={lang === 'en' ? 'is-on' : ''} onClick={() => { setLang('en'); persist({ lang: 'en' }); }}>EN</button>
+          </div>
+        </div>
+
+        <div className="tweaks-row">
+          <div className="tweaks-label">테마</div>
+          <div className="mini-seg">
+            <button className={theme === 'light' ? 'is-on' : ''} onClick={() => { setTheme('light'); persist({ theme: 'light' }); }}>Light</button>
+            <button className={theme === 'dark' ? 'is-on' : ''} onClick={() => { setTheme('dark'); persist({ theme: 'dark' }); }}>Dark</button>
+          </div>
+        </div>
+
+        <div className="tweaks-row">
+          <div className="tweaks-label">카드 스타일</div>
+          <div className="mini-seg">
+            <button className={cardStyle === 'default' ? 'is-on' : ''} onClick={() => { setCard('default'); persist({ cardStyle: 'default' }); }}>Default</button>
+            <button className={cardStyle === 'elevated' ? 'is-on' : ''} onClick={() => { setCard('elevated'); persist({ cardStyle: 'elevated' }); }}>Elevated</button>
+            <button className={cardStyle === 'minimal' ? 'is-on' : ''} onClick={() => { setCard('minimal'); persist({ cardStyle: 'minimal' }); }}>Minimal</button>
+          </div>
+        </div>
+      </div>
+
+      {/* Layout quick-switcher (visible always, subtle bottom-left) */}
+      <div style={{
+        position: 'fixed', left: 20, bottom: 20, zIndex: 50,
+        display: 'flex', alignItems: 'center', gap: 8,
+        background: 'var(--bg-slot)', border: '1px solid var(--line-divider-8)',
+        borderRadius: 999, padding: '6px 8px 6px 14px',
+        boxShadow: 'var(--shadow-contents)',
+        fontSize: 12, color: 'var(--text-tertiary)',
+      }}>
+        <span style={{ fontWeight: 700 }}>Variant</span>
+        <div className="mini-seg">
+          {[{k:'A', n:'Feed'}, {k:'B', n:'Dashboard'}, {k:'C', n:'Daily Paper'}].map(o => (
+            <button key={o.k} className={layout === o.k ? 'is-on' : ''}
+              onClick={() => { setLayout(o.k); persist({ layout: o.k }); }}>
+              {o.n}
+            </button>
+          ))}
+        </div>
+      </div>
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>
