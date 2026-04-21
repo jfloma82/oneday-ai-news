@@ -1,0 +1,211 @@
+/* ============================================================
+   Daum Design System 1.0 — Tokens
+   Adapted for: AI·Design Internal Hub
+   ============================================================ */
+
+:root,
+[data-theme="light"] {
+  /* Background */
+  --bg-surface: #F2F4F7;
+  --bg-slot: #FFFFFF;
+  --bg-on-slot: #F2F4F7;
+  --bg-sheet: #FFFFFF;
+  --bg-on-sheet: #F2F4F7;
+  --bg-bottom-sheet: #F2F4F7;
+  --bg-btn-bluegrey: #2C2E33;
+  --bg-bluegrey: #2C2E33;
+  --bg-blue: #5B92FE;
+  --bg-blue-alpha-16: rgba(91,146,254,0.16);
+  --bg-blue-alpha-12: rgba(91,146,254,0.12);
+  --bg-blue-alpha-8: rgba(91,146,254,0.08);
+  --bg-red: #FF4E33;
+  --bg-red-alpha-16: rgba(255,78,51,0.16);
+  --bg-red-alpha-8: rgba(255,78,51,0.08);
+  --bg-purple-alpha-16: rgba(126,107,255,0.16);
+  --bg-dim-alpha-48: rgba(0,0,0,0.48);
+  --bg-dim-alpha-32: rgba(0,0,0,0.32);
+  --bg-noimage-8: rgba(0,0,0,0.08);
+  --bg-btn-disabled: #B4B9C2;
+
+  /* Text */
+  --text-primary: #000000;
+  --text-secondary: rgba(0,0,0,0.72);
+  --text-tertiary: rgba(0,0,0,0.64);
+  --text-quaternary: rgba(0,0,0,0.48);
+  --text-disabled: rgba(0,0,0,0.32);
+  --text-black: #000000;
+  --text-reverse: #FFFFFF;
+  --text-white: #FFFFFF;
+  --text-white-72: rgba(255,255,255,0.72);
+  --text-white-64: rgba(255,255,255,0.64);
+  --text-white-48: rgba(255,255,255,0.48);
+  --text-grey-3: #4C4F54;
+  --text-blue: #4881F7;
+  --text-red: #FF4E33;
+  --text-red-change: #FF5727;
+  --text-green: #00B56D;
+  --text-purple: #5E47EB;
+
+  /* Icon (mirrors text scale) */
+  --ic-primary: #000000;
+  --ic-secondary: rgba(0,0,0,0.64);
+  --ic-tertiary: rgba(0,0,0,0.48);
+  --ic-quaternary: rgba(0,0,0,0.32);
+  --ic-reverse: #FFFFFF;
+  --ic-white: #FFFFFF;
+  --ic-blue: #5B92FE;
+  --ic-blue-text: #4881F7;
+  --ic-red: #FF4E33;
+  --ic-purple: #5E47EB;
+  --ic-bluegrey: #2C2E33;
+
+  /* Line */
+  --line-divider-16: rgba(0,0,0,0.16);
+  --line-divider-8: rgba(0,0,0,0.08);
+  --line-divider-4: rgba(0,0,0,0.04);
+  --line-border-white-8: rgba(255,255,255,0.08);
+  --line-border-white-16: rgba(255,255,255,0.16);
+  --line-default: #000000;
+  --line-selected: #5B92FE;
+
+  /* Shadow */
+  --shadow-contents: 0 1px 10px rgba(255,255,255,0.08), 0 0 0 0.5px rgba(0,0,0,0.04);
+  --shadow-popup: 0 4px 32px rgba(0,0,0,0.12);
+}
+
+[data-theme="dark"] {
+  --bg-surface: #141517;
+  --bg-slot: #1C1E21;
+  --bg-on-slot: #2C2E33;
+  --bg-sheet: #2C2E33;
+  --bg-on-sheet: #3D3F43;
+  --bg-bottom-sheet: #1C1E21;
+  --bg-btn-bluegrey: #F2F4F7;
+  --bg-bluegrey: #2C2E33;
+  --bg-blue: #5B92FE;
+  --bg-blue-alpha-16: rgba(91,146,254,0.16);
+  --bg-blue-alpha-12: rgba(91,146,254,0.12);
+  --bg-blue-alpha-8: rgba(91,146,254,0.08);
+  --bg-red: #FF4E33;
+  --bg-red-alpha-16: rgba(255,78,51,0.16);
+  --bg-red-alpha-8: rgba(255,78,51,0.08);
+  --bg-purple-alpha-16: rgba(126,107,255,0.16);
+  --bg-dim-alpha-48: rgba(0,0,0,0.48);
+  --bg-dim-alpha-32: rgba(0,0,0,0.32);
+  --bg-noimage-8: rgba(255,255,255,0.08);
+  --bg-btn-disabled: #4C4F54;
+
+  --text-primary: #FFFFFF;
+  --text-secondary: rgba(255,255,255,0.72);
+  --text-tertiary: rgba(255,255,255,0.64);
+  --text-quaternary: rgba(255,255,255,0.48);
+  --text-disabled: rgba(255,255,255,0.32);
+  --text-black: #000000;
+  --text-reverse: #000000;
+  --text-white: #FFFFFF;
+  --text-white-72: rgba(255,255,255,0.72);
+  --text-white-64: rgba(255,255,255,0.64);
+  --text-white-48: rgba(255,255,255,0.48);
+  --text-grey-3: rgba(255,255,255,0.72);
+  --text-blue: #78A5FF;
+  --text-red: #FF4E33;
+  --text-red-change: #FF5727;
+  --text-green: #00B56D;
+  --text-purple: #9BBCFF;
+
+  --ic-primary: #FFFFFF;
+  --ic-secondary: rgba(255,255,255,0.64);
+  --ic-tertiary: rgba(255,255,255,0.48);
+  --ic-quaternary: rgba(255,255,255,0.32);
+  --ic-reverse: #000000;
+  --ic-white: #FFFFFF;
+  --ic-blue: #5B92FE;
+  --ic-blue-text: #78A5FF;
+  --ic-red: #FF4E33;
+  --ic-purple: #9BBCFF;
+  --ic-bluegrey: #F2F4F7;
+
+  --line-divider-16: rgba(255,255,255,0.16);
+  --line-divider-8: rgba(255,255,255,0.08);
+  --line-divider-4: rgba(255,255,255,0.04);
+  --line-border-white-8: rgba(255,255,255,0.08);
+  --line-border-white-16: rgba(255,255,255,0.16);
+  --line-default: #FFFFFF;
+  --line-selected: #5B92FE;
+
+  --shadow-contents: 0 1px 10px rgba(0,0,0,0.32);
+  --shadow-popup: 0 4px 32px rgba(0,0,0,0.48);
+}
+
+:root {
+  /* Radius */
+  --r-8: 8px;
+  --r-12: 12px;
+  --r-16: 16px;
+
+  /* Typography scale (Web) */
+  --fs-title-20: 20px;
+  --fs-title-18: 18px;
+  --fs-body-16: 16px;
+  --fs-btn-15: 15px;
+  --fs-sub-14: 14px;
+  --fs-badge-12: 12px;
+
+  --lh-body: 1.28;
+
+  /* Grid */
+  --grid-gutter: 12px;
+  --grid-margin: 20px;
+}
+
+/* ============================================================
+   Base
+   ============================================================ */
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'SF Pro KR', 'Noto Sans KR', sans-serif;
+  font-size: var(--fs-body-16);
+  line-height: var(--lh-body);
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: 'ss01', 'ss02';
+  transition: background-color .2s ease, color .2s ease;
+}
+
+button {
+  font-family: inherit;
+  border: none;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  padding: 0;
+}
+
+a { color: inherit; text-decoration: none; }
+
+/* ============================================================
+   Typography utility
+   ============================================================ */
+
+.t-title-20 { font-size: 20px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.3; }
+.t-title-18 { font-size: 18px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.3; }
+.t-body-16-b { font-size: 16px; font-weight: 700; line-height: 1.28; }
+.t-body-16 { font-size: 16px; font-weight: 400; line-height: 1.28; }
+.t-btn-15-b { font-size: 15px; font-weight: 700; }
+.t-btn-15 { font-size: 15px; font-weight: 400; }
+.t-sub-14-b { font-size: 14px; font-weight: 700; }
+.t-sub-14 { font-size: 14px; font-weight: 400; }
+.t-badge-12-b { font-size: 12px; font-weight: 700; letter-spacing: 0.01em; }
+.t-badge-12 { font-size: 12px; font-weight: 400; letter-spacing: 0.01em; }
+
+/* ============================================================
+   Scrollbars
+   ============================================================ */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: var(--line-divider-16); border-radius: 10px; }
+::-webkit-scrollbar-track { background: transparent; }

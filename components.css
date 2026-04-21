@@ -1,0 +1,345 @@
+/* ============================================================
+   Components — Daum DS adapted
+   ============================================================ */
+
+/* ---------- Box Button ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background .15s ease, color .15s ease, transform .1s ease;
+  user-select: none;
+}
+.btn:active { transform: scale(0.98); }
+
+.btn--primary {
+  background: var(--bg-btn-bluegrey);
+  color: var(--text-reverse);
+}
+.btn--primary:hover { background: #3D3F43; }
+[data-theme="dark"] .btn--primary:hover { background: #E4E8EE; }
+
+.btn--secondary {
+  background: var(--bg-on-slot);
+  color: var(--text-primary);
+}
+.btn--secondary:hover { background: var(--line-divider-8); }
+
+.btn--ghost {
+  background: transparent;
+  color: var(--text-secondary);
+}
+.btn--ghost:hover { background: var(--bg-on-slot); }
+
+.btn--blue {
+  background: var(--bg-blue);
+  color: #fff;
+}
+.btn--blue:hover { filter: brightness(1.05); }
+
+.btn--red {
+  background: var(--bg-red);
+  color: #fff;
+}
+
+.btn--sm { height: 32px; padding: 0 12px; font-size: 13px; }
+.btn--lg { height: 48px; padding: 0 20px; font-size: 16px; }
+
+/* ---------- Keyword chip ---------- */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: var(--bg-on-slot);
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 500;
+  transition: background .15s ease, color .15s ease;
+}
+.chip:hover { background: var(--line-divider-8); }
+.chip--active {
+  background: var(--bg-btn-bluegrey);
+  color: var(--text-reverse);
+}
+.chip--tint {
+  background: var(--bg-blue-alpha-12);
+  color: var(--text-blue);
+  font-weight: 600;
+}
+
+/* ---------- Card / Slot ---------- */
+.slot {
+  background: var(--bg-slot);
+  border-radius: var(--r-16);
+  box-shadow: var(--shadow-contents);
+  border: 1px solid var(--line-divider-4);
+}
+
+.slot-pad {
+  padding: 20px;
+}
+
+/* ---------- Title row ---------- */
+.title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0 14px;
+}
+.title-row h3 {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.title-row .chev {
+  color: var(--ic-tertiary);
+  font-size: 16px;
+}
+.title-row .meta {
+  color: var(--text-tertiary);
+  font-size: 14px;
+}
+
+/* ---------- Segmented Tab ---------- */
+.seg-tabs {
+  display: inline-flex;
+  gap: 20px;
+  border-bottom: 1px solid var(--line-divider-8);
+  padding: 0 2px;
+}
+.seg-tab {
+  position: relative;
+  padding: 10px 2px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-tertiary);
+  transition: color .15s ease;
+}
+.seg-tab:hover { color: var(--text-secondary); }
+.seg-tab.is-active {
+  color: var(--text-primary);
+  font-weight: 700;
+}
+.seg-tab.is-active::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: -1px;
+  height: 2px;
+  background: var(--line-default);
+  border-radius: 2px;
+}
+
+/* ---------- Keyword Tab (pill) ---------- */
+.pill-tabs {
+  display: inline-flex;
+  gap: 6px;
+  padding: 4px;
+  background: var(--bg-on-slot);
+  border-radius: 999px;
+}
+.pill-tab {
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-tertiary);
+  transition: background .15s, color .15s;
+}
+.pill-tab.is-active {
+  background: var(--bg-btn-bluegrey);
+  color: var(--text-reverse);
+}
+
+/* ---------- Switch (2-state pill) ---------- */
+.switch-pill {
+  display: inline-flex;
+  align-items: center;
+  background: var(--bg-on-slot);
+  border-radius: 999px;
+  padding: 4px;
+  gap: 2px;
+}
+.switch-pill button {
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-tertiary);
+}
+.switch-pill button.is-on {
+  background: var(--bg-btn-bluegrey);
+  color: var(--text-reverse);
+}
+
+/* ---------- Toggle switch ---------- */
+.toggle {
+  position: relative;
+  width: 44px;
+  height: 24px;
+  background: var(--bg-btn-disabled);
+  border-radius: 999px;
+  transition: background .2s;
+  flex-shrink: 0;
+}
+.toggle::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 20px;
+  height: 20px;
+  background: #fff;
+  border-radius: 50%;
+  transition: transform .2s;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.16);
+}
+.toggle.is-on { background: var(--bg-blue); }
+.toggle.is-on::after { transform: translateX(20px); }
+
+/* ---------- Menu dropdown ---------- */
+.menu-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: var(--bg-slot);
+  border: 1px solid var(--line-divider-8);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* ---------- Tooltip ---------- */
+.tooltip {
+  position: relative;
+  background: var(--bg-btn-bluegrey);
+  color: var(--text-reverse);
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 500;
+  max-width: 280px;
+  box-shadow: var(--shadow-popup);
+}
+.tooltip::before {
+  content: '';
+  position: absolute;
+  top: -6px;
+  left: 20px;
+  width: 12px;
+  height: 12px;
+  background: var(--bg-btn-bluegrey);
+  transform: rotate(45deg);
+  border-radius: 2px;
+}
+
+/* ---------- Badge ---------- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.badge--new { background: var(--bg-red); color: #fff; }
+.badge--beta { background: var(--bg-blue-alpha-12); color: var(--text-blue); }
+.badge--live { background: var(--bg-red); color: #fff; }
+.badge--ai { background: var(--bg-purple-alpha-16); color: var(--text-purple); }
+.badge--new-dot::before {
+  content: '';
+  display: inline-block;
+  width: 6px; height: 6px;
+  background: currentColor;
+  border-radius: 50%;
+}
+
+/* ---------- Thumbnail placeholder ---------- */
+.thumb {
+  position: relative;
+  background: var(--bg-noimage-8);
+  border-radius: 8px;
+  overflow: hidden;
+  color: var(--ic-quaternary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.thumb svg { width: 32px; height: 32px; opacity: 0.5; }
+.thumb--lg svg { width: 44px; height: 44px; }
+.thumb--round { border-radius: 50%; }
+.thumb--r12 { border-radius: 12px; }
+.thumb--r16 { border-radius: 16px; }
+
+/* ---------- Divider ---------- */
+.divider { height: 1px; background: var(--line-divider-8); border: none; margin: 16px 0; }
+.divider-thick { height: 8px; background: var(--bg-surface); border: none; margin: 0; }
+
+/* ---------- Avatar ---------- */
+.avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--bg-on-slot);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.avatar--sm { width: 24px; height: 24px; font-size: 11px; }
+.avatar--lg { width: 44px; height: 44px; font-size: 16px; }
+
+/* ---------- Tags list ---------- */
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* ---------- Icon wrap ---------- */
+.icon-round {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--bg-on-slot);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ic-primary);
+  flex-shrink: 0;
+}
+.icon-round.tint-blue { background: var(--bg-blue-alpha-12); color: var(--ic-blue); }
+.icon-round.tint-purple { background: var(--bg-purple-alpha-16); color: var(--ic-purple); }
+.icon-round.tint-red { background: var(--bg-red-alpha-16); color: var(--ic-red); }
+
+/* ---------- Ring ---------- */
+.ring {
+  padding: 2px;
+  background: linear-gradient(135deg, #5B92FE, #5E47EB);
+  border-radius: 50%;
+  display: inline-flex;
+}
